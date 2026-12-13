@@ -12,7 +12,7 @@ import (
 func FuzzParse(f *testing.F) {
 	f.Add([]byte(features))
 	for _, v := range []string{"v1", "v2"} {
-		inputs, _ := filepath.Glob(filepath.Join("testdata", "kdl-org", v, "input", "*.kdl"))
+		inputs, _ := filepath.Glob(filepath.Join("integration_tests", "testdata", "kdl-org", v, "input", "*.kdl"))
 		for _, in := range inputs {
 			if src, err := os.ReadFile(in); err == nil {
 				f.Add(src)

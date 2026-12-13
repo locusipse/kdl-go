@@ -33,18 +33,33 @@ No dependencies outside the Go standard library.
 
 ## Tests
 
-The official test suites live in [kdl-org/kdl](https://github.com/kdl-org/kdl)
-under CC BY-SA 4.0 and are not copied here. Fetch them, then run the tests:
-
 ```sh
-scripts/fetch-tests.sh
 go test ./...
 ```
 
-The script pins one commit for each version: `main` for version 2 and the
-`release/v1` branch for version 1. Each input is checked three ways: it
-parses or fails as the suite says, its canonical form matches the expected
-file, and it round-trips byte for byte.
+Tests of single behaviours sit beside the code. Whole-document tests are in
+[integration_tests/](integration_tests/) and use only the public API. They
+run the official suites and example documents of
+[kdl-org/kdl](https://github.com/kdl-org/kdl), for both versions:
+
+- **Conformance.** Each input parses or fails as the suite says, and its
+  canonical form matches the expected file.
+- **Round trip.** Each document written back unchanged is byte for byte the
+  file that was read.
+- **Positions.** Each node, entry and block starts where it says it does.
+- **Edits.** Changing one entry, or commenting out one node, changes
+  nothing else in the file, and undoing it restores the file.
+- **Versions.** A document reads the same when the version is detected, and
+  a version 1 document survives being written as version 2.
+
+The official files are copied into
+[integration_tests/testdata/kdl-org/](integration_tests/testdata/kdl-org/README.md),
+unchanged, with the commits they came from. They are licensed CC BY-SA 4.0,
+which covers that directory only. To take a newer upstream suite:
+
+```sh
+scripts/update-tests.sh   # then run the tests and review the diff
+```
 
 `go test -fuzz FuzzParse` fuzzes the parser from those inputs.
 
