@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to kdl-go are recorded here. The format is based on
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
+adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- `Parse` and `ParseVersion`: a parser for KDL versions 1 and 2. `Parse`
+  follows a version marker, and without one tries version 2 and then
+  version 1.
+- A lossless document model: `Document`, `Node`, `Entry`, `Block` and
+  `Value`. It keeps comments, spacing and the way each value was written,
+  and keeps every node, entry and children block commented out with a
+  slashdash, marked `CommentedOut`.
+- `Position` on every node, entry and block, and on every `*Error`.
+- `Document.Bytes`: writes an unchanged document byte for byte, and a
+  changed one with only the changed elements rewritten.
+- `Document.Format`: the canonical form the official test suite defines.
+- Numbers of any size, kept as decimal text, with `Int64`, `BigInt` and
+  `Float64`.

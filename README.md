@@ -66,5 +66,18 @@ scripts/update-tests.sh   # then run the tests and review the diff
 ## Status
 
 The parser, the document model and the writer are in place for both
-versions. Not yet: a license, a tagged release, and encoding to and from Go
-structs.
+versions. Not yet: a tagged release, and encoding to and from Go structs.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), the
+[Code of Conduct](CODE_OF_CONDUCT.md) and the
+[security policy](SECURITY.md). Changes are listed in the
+[CHANGELOG](CHANGELOG.md).
+
+## License
+
+[MIT](LICENSE). The official KDL test suites copied under
+`integration_tests/testdata/kdl-org/` are the work of the KDL contributors
+and are licensed
+[CC BY-SA 4.0](integration_tests/testdata/kdl-org/LICENSE.md).
