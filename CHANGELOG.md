@@ -22,5 +22,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `Document.Tidy`: one canonical layout that keeps comments, commented-out
   elements, entry order and how each value was written. It is stable, and
   the tidied document parses to the same nodes and values.
+- `Document.QuoteStrings`: `Bytes` and `Tidy` write new and changed string
+  values in quotes, for files whose authors quote every string.
 - Numbers of any size, kept as decimal text, with `Int64`, `BigInt` and
   `Float64`.

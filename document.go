@@ -42,6 +42,11 @@ type Document struct {
 	// Version is the version the document was parsed as, and the syntax
 	// new and changed elements are written in. The zero value means V2.
 	Version Version
+	// QuoteStrings makes Bytes and Tidy write new and changed string
+	// values in quotes even where version 2 allows them bare. Values
+	// that were parsed and not changed keep the form they were written
+	// in. Format is not affected.
+	QuoteStrings bool
 	// Nodes holds the top-level nodes in source order, including the ones
 	// commented out with a slashdash.
 	Nodes []*Node

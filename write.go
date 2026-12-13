@@ -15,7 +15,7 @@ const indentUnit = "    "
 // New and changed elements are written in the document's version, with
 // four-space indents.
 func (d *Document) Bytes() []byte {
-	w := &writer{v: d.version()}
+	w := &writer{v: d.version(), quote: d.QuoteStrings}
 	w.nodes(d.Nodes, 0)
 	w.buf.WriteString(d.tail)
 	return w.buf.Bytes()
@@ -31,8 +31,9 @@ func (d *Document) version() Version {
 }
 
 type writer struct {
-	buf bytes.Buffer
-	v   Version
+	buf   bytes.Buffer
+	v     Version
+	quote bool
 }
 
 func (w *writer) startLine() {
@@ -77,7 +78,7 @@ func (w *writer) node(n *Node, depth int) {
 		if e.parsed && e.state() == e.orig {
 			w.buf.WriteString(e.raw)
 		} else {
-			w.buf.WriteString(formatEntry(e, w.v))
+			w.buf.WriteString(formatEntry(e, w.v, w.quote))
 		}
 	}
 	blocks := make([]*Block, 0, len(n.blocks)+1)
@@ -124,14 +125,16 @@ func orDefault(s, def string) string {
 	return s
 }
 
-func formatEntry(e *Entry, v Version) string {
+func formatEntry(e *Entry, v Version, quote bool) string {
 	if e.IsProp {
-		return formatString(e.Key, v, true) + "=" + formatValue(e.Value, v)
+		return formatString(e.Key, v, true) + "=" + formatValue(e.Value, v, quote)
 	}
-	return formatValue(e.Value, v)
+	return formatValue(e.Value, v, quote)
 }
 
-func formatValue(val Value, v Version) string {
+// formatValue writes a value. A string is written bare where version 2
+// allows it, unless quote is set.
+func formatValue(val Value, v Version, quote bool) string {
 	s := ""
 	if val.Typed {
 		s = "(" + formatString(val.Type, v, true) + ")"
@@ -145,7 +148,7 @@ func formatValue(val Value, v Version) string {
 		}
 		return s + keyword("false", v)
 	case String:
-		return s + formatString(val.text, v, v == V2)
+		return s + formatString(val.text, v, v == V2 && !quote)
 	}
 	switch val.text {
 	case "inf", "-inf", "nan":
@@ -234,12 +237,12 @@ func formatNodes(b *bytes.Buffer, nodes []*Node, depth int, v Version) {
 				props[e.Key] = e.Value
 			default:
 				b.WriteByte(' ')
-				b.WriteString(formatValue(e.Value, v))
+				b.WriteString(formatValue(e.Value, v, false))
 			}
 		}
 		sort.Strings(keys)
 		for _, k := range keys {
-			fmt.Fprintf(b, " %s=%s", formatString(k, v, true), formatValue(props[k], v))
+			fmt.Fprintf(b, " %s=%s", formatString(k, v, true), formatValue(props[k], v, false))
 		}
 		if kids := Active(n.ChildNodes()); len(kids) > 0 {
 			b.WriteString(" {\n")

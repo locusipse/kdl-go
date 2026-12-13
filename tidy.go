@@ -19,7 +19,7 @@ import (
 // Tidy is stable: tidying the result again changes nothing. The tidied
 // document parses to the same nodes, entries and values as the original.
 func (d *Document) Tidy() []byte {
-	t := &tidier{v: d.version()}
+	t := &tidier{v: d.version(), quote: d.QuoteStrings}
 	t.nodes(d.Nodes, 0)
 	t.trailing(d.tail, "")
 	out := t.buf.Bytes()
@@ -30,8 +30,9 @@ func (d *Document) Tidy() []byte {
 }
 
 type tidier struct {
-	buf bytes.Buffer
-	v   Version
+	buf   bytes.Buffer
+	v     Version
+	quote bool
 }
 
 func (t *tidier) nodes(nodes []*Node, depth int) {
@@ -72,7 +73,7 @@ func (t *tidier) node(n *Node, depth int, first bool) {
 		if e.parsed && e.state() == e.orig {
 			t.buf.WriteString(t.reindent(e.raw, oldIndent, indent))
 		} else {
-			t.buf.WriteString(formatEntry(e, t.v))
+			t.buf.WriteString(formatEntry(e, t.v, t.quote))
 		}
 	}
 	blocks := make([]*Block, 0, len(n.blocks)+1)
