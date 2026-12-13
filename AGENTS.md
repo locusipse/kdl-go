@@ -33,9 +33,9 @@ Register every new top-level directory or document in this table.
 
 ## Rules
 
-- **Nothing private goes here.** The repository is to be made public: no
-  links to or content from private locusipse repositories, product plans or
-  internal names beyond what is already public.
+- **Nothing private goes here.** The repository is public: no links to or
+  content from private locusipse repositories, product plans or internal
+  names beyond what is already public.
 - **Standard library only.** No dependencies. A feature that needs one is
   out of scope.
 - **Nothing is lost.** A parsed document written back unchanged is byte for
