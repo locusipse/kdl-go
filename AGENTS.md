@@ -14,6 +14,9 @@ what is specific to this repository.
 | If the work is about… | Read first |
 |---|---|
 | What the library is, its status and a first program | [README.md](README.md) |
+| A first document, read, changed and written | [docs/quickstart.md](docs/quickstart.md) |
+| How to do one task: reading, editing without loss, versions, errors | [docs/guides/](docs/guides/) |
+| The examples the documentation copies its snippets from, and the test that checks them | [examples/](examples/) |
 | Building, testing, fuzzing, updating the official suites | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | What changed in each release | [CHANGELOG.md](CHANGELOG.md) |
 | Reporting a vulnerability | [SECURITY.md](SECURITY.md) |

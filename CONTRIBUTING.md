@@ -23,9 +23,25 @@ go test ./...
 - **Beside the code**, in the root package: single behaviours such as
   numbers, version detection and building a document from nothing.
 - **[integration_tests/](integration_tests/)**: whole documents through the
-  public API only. They run the official KDL suites and example documents
-  for conformance, byte-for-byte round trip, source positions, single edits
-  and conversion between versions.
+  public API only. They run the official suites and example documents of
+  [kdl-org/kdl](https://github.com/kdl-org/kdl), for both versions:
+  - **Conformance.** Each input parses or fails as the suite says, and its
+    canonical form matches the expected file.
+  - **Round trip.** Each document written back unchanged is byte for byte
+    the file that was read.
+  - **Positions.** Each node, entry and block starts where it says it does.
+  - **Edits.** Changing one entry, or commenting out one node, changes
+    nothing else in the file, and undoing it restores the file.
+  - **Versions.** A document reads the same when the version is detected,
+    and a version 1 document survives being written as version 2.
+  - **Tidy.** Each document's tidy layout parses to the same document,
+    keeps every commented-out element, and tidies to itself.
+- **[examples/](examples/)**: the examples the documentation copies its
+  snippets from. Each is an `Example` function whose output `go test`
+  checks, and `TestSnippets` fails when a Go block in the README or `docs/`
+  no longer matches the example it names in the comment line before it
+  (`<!-- from examples/<file> -->`). Change the example first, then copy
+  the lines into the document.
 
 A change to the parser or the writer should also survive a short fuzz run:
 
