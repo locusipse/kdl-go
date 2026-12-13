@@ -27,7 +27,10 @@ out := doc.Bytes()
 ```
 
 `Document.Format` writes the canonical form the official test suite defines:
-no comments, sorted properties, decimal numbers.
+no comments, sorted properties, decimal numbers. `Document.Tidy` writes one
+canonical layout that keeps everything a reader wrote: comments,
+commented-out elements, entry order and the way each value was written, with
+one node to a line and four-space indents.
 
 No dependencies outside the Go standard library.
 
@@ -51,6 +54,8 @@ run the official suites and example documents of
   nothing else in the file, and undoing it restores the file.
 - **Versions.** A document reads the same when the version is detected, and
   a version 1 document survives being written as version 2.
+- **Tidy.** Each document's tidy layout parses to the same document, keeps
+  every commented-out element, and tidies to itself.
 
 The official files are copied into
 [integration_tests/testdata/kdl-org/](integration_tests/testdata/kdl-org/README.md),

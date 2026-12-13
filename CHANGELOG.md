@@ -19,5 +19,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `Document.Bytes`: writes an unchanged document byte for byte, and a
   changed one with only the changed elements rewritten.
 - `Document.Format`: the canonical form the official test suite defines.
+- `Document.Tidy`: one canonical layout that keeps comments, commented-out
+  elements, entry order and how each value was written. It is stable, and
+  the tidied document parses to the same nodes and values.
 - Numbers of any size, kept as decimal text, with `Int64`, `BigInt` and
   `Float64`.

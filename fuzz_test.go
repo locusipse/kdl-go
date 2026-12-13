@@ -6,9 +6,10 @@ import (
 	"testing"
 )
 
-// FuzzParse checks three things on any input: the parser does not panic, a
-// document that parses is written back byte for byte, and its canonical
-// form parses again to the same canonical form.
+// FuzzParse checks four things on any input: the parser does not panic, a
+// document that parses is written back byte for byte, its canonical form
+// parses again to the same canonical form, and its tidy layout parses to
+// the same document and tidies to itself.
 func FuzzParse(f *testing.F) {
 	f.Add([]byte(features))
 	for _, v := range []string{"v1", "v2"} {
@@ -35,6 +36,17 @@ func FuzzParse(f *testing.F) {
 			}
 			if got := again.Format(); string(got) != string(canon) {
 				t.Fatalf("version %d: canonical form is not stable\nfirst:  %q\nsecond: %q", v, canon, got)
+			}
+			tidy := doc.Tidy()
+			tidied, err := ParseVersion(tidy, v)
+			if err != nil {
+				t.Fatalf("version %d: tidy layout does not parse: %v\nsource: %q\ntidy: %q", v, err, src, tidy)
+			}
+			if got := tidied.Format(); string(got) != string(canon) {
+				t.Fatalf("version %d: tidy layout reads differently\nsource: %q\ntidy: %q", v, src, tidy)
+			}
+			if got := tidied.Tidy(); string(got) != string(tidy) {
+				t.Fatalf("version %d: tidy layout is not stable\nfirst:  %q\nsecond: %q", v, tidy, got)
 			}
 		}
 	})
