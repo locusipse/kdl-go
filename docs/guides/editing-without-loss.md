@@ -31,7 +31,8 @@ package name=demo version="1.1.0" {
 - `SetProp` changes the property's rightmost entry, or adds one at the end.
 - `AddArg` adds an argument after the node's other entries.
 - `AddChild` adds a node at the end of the children block, creating the
-  block when there is none; `Bytes` indents it like its siblings.
+  block when there is none. `Bytes` writes a new node on its own line,
+  indented four spaces for each level.
 - `NewNode`, `Arg`, `Prop` and the `New...` value functions build elements
   from nothing. You can also change the fields of a `Node` or `Entry`
   directly, and append to `Nodes`, `Entries` or a block's `Nodes`.
