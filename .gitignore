@@ -5,6 +5,7 @@
 *.so
 *.dylib
 /bin/
+/dist/
 
 # Test binaries and profiles
 *.test
@@ -27,6 +28,7 @@ go.work.sum
 .idea/
 .vscode/
 *.swp
+*.swo
 .DS_Store
 
 # Local environment

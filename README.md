@@ -14,18 +14,6 @@ without losing anything that was in the file.
   the file that was read. After an edit, only the changed elements are
   rewritten; comments and spacing elsewhere stay as they were.
 
-```go
-doc, err := kdl.Parse(src)
-if err != nil {
-    return err // a *kdl.Error, with a Position
-}
-for _, n := range kdl.Active(doc.Nodes) {
-    fmt.Println(n.Pos, n.Name, n.Args())
-}
-doc.Nodes[0].SetProp("version", kdl.NewString("1.1.0"))
-out := doc.Bytes()
-```
-
 `Document.Format` writes the canonical form the official test suite defines:
 no comments, sorted properties, decimal numbers. `Document.Tidy` writes one
 canonical layout that keeps everything a reader wrote: comments,
@@ -34,52 +22,64 @@ one node to a line and four-space indents.
 
 No dependencies outside the Go standard library.
 
-## Tests
-
-```sh
-go test ./...
-```
-
-Tests of single behaviours sit beside the code. Whole-document tests are in
-[integration_tests/](integration_tests/) and use only the public API. They
-run the official suites and example documents of
-[kdl-org/kdl](https://github.com/kdl-org/kdl), for both versions:
-
-- **Conformance.** Each input parses or fails as the suite says, and its
-  canonical form matches the expected file.
-- **Round trip.** Each document written back unchanged is byte for byte the
-  file that was read.
-- **Positions.** Each node, entry and block starts where it says it does.
-- **Edits.** Changing one entry, or commenting out one node, changes
-  nothing else in the file, and undoing it restores the file.
-- **Versions.** A document reads the same when the version is detected, and
-  a version 1 document survives being written as version 2.
-- **Tidy.** Each document's tidy layout parses to the same document, keeps
-  every commented-out element, and tidies to itself.
-
-The official files are copied into
-[integration_tests/testdata/kdl-org/](integration_tests/testdata/kdl-org/README.md),
-unchanged, with the commits they came from. They are licensed CC BY-SA 4.0,
-which covers that directory only. To take a newer upstream suite:
-
-```sh
-scripts/update-tests.sh   # then run the tests and review the diff
-```
-
-`go test -fuzz FuzzParse` fuzzes the parser from those inputs.
-
 ## Status
 
 The parser, the document model and the writer are in place for both
-versions; the first release is v0.1.0. Not yet: encoding to and from Go
-structs.
+versions, and pass the official KDL test suites; the first release is
+v0.1.0 (2026-12-13). Not yet: encoding to and from Go structs.
 
-## Contributing
+## Getting started
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), the
-[Code of Conduct](CODE_OF_CONDUCT.md) and the
-[security policy](SECURITY.md). Changes are listed in the
-[CHANGELOG](CHANGELOG.md).
+kdl-go needs Go 1.22 or newer.
+
+```sh
+go get github.com/locusipse/kdl-go@v0.1.0
+```
+
+Parse a document, read a node, change one property and write the file back
+([examples/quickstart_test.go](examples/quickstart_test.go)):
+
+<!-- from examples/quickstart_test.go -->
+```go
+src := []byte(`// The package
+package name=demo version="1.0.0"
+`)
+doc, err := kdl.Parse(src)
+if err != nil {
+	fmt.Println(err) // a *kdl.Error, with the line and column
+	return
+}
+pkg := kdl.Active(doc.Nodes)[0]
+name, _ := pkg.Prop("name")
+fmt.Println(pkg.Pos, pkg.Name, name.Str())
+
+pkg.SetProp("version", kdl.NewString("1.1.0"))
+fmt.Print(string(doc.Bytes()))
+```
+
+It prints the node's position, name and property, then the file with only
+the version changed; the comment stays:
+
+```text
+2:1 package demo
+// The package
+package name=demo version="1.1.0"
+```
+
+## Documentation
+
+| Document | What it covers |
+|---|---|
+| [Quickstart](docs/quickstart.md) | Install, parse, read, edit and write a first document |
+| [Reading a document](docs/guides/reading-a-document.md) | Nodes, arguments, properties, children, values and commented-out elements |
+| [Editing without loss](docs/guides/editing-without-loss.md) | Changing a document, and the three ways to write it: `Bytes`, `Tidy` and `Format` |
+| [Versions 1 and 2](docs/guides/versions.md) | How the version is detected, and converting between them |
+| [Errors and positions](docs/guides/errors-and-positions.md) | Syntax errors and where every element starts |
+| [Examples](examples/) | Every snippet above, as code that `go test` runs |
+| [API reference](https://pkg.go.dev/github.com/locusipse/kdl-go) | Every exported name (`go doc github.com/locusipse/kdl-go`) |
+| [CONTRIBUTING](CONTRIBUTING.md) | Building, the test suites, fuzzing and pull requests |
+| [CHANGELOG](CHANGELOG.md) | What changed in each release |
+| [Security policy](SECURITY.md), [Code of Conduct](CODE_OF_CONDUCT.md) | Reporting a vulnerability; how contributors are expected to behave |
 
 ## License
 

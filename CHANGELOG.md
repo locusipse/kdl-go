@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- A quickstart, four guides and runnable examples. Each example is an
+  `Example` function that `go test` checks, and a test fails when a Go
+  snippet in the documentation no longer matches its example.
+
 ## [0.1.0] - 2026-12-13
 
 ### Added
