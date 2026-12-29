@@ -18,7 +18,7 @@ gofmt -l .        # must print nothing
 go test ./...
 ```
 
-`go test ./...` runs two sets of tests:
+`go test ./...` runs three sets of tests:
 
 - **Beside the code**, in the root package: single behaviours such as
   numbers, version detection and building a document from nothing.
